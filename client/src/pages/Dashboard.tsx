@@ -322,11 +322,6 @@ export default function Dashboard() {
   }
 />
 
-        <DataQualityCard
-          data={
-            data.dataQuality
-          }
-        />
       </div>
     </main>
   );
