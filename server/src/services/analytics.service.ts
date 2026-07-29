@@ -318,7 +318,8 @@ export function filterActivities(
 }
 
 export function getHeadlineMetrics(
-  activities: JoinedActivity[]
+  activities: JoinedActivity[],
+  observationActivities: JoinedActivity[] = activities
 ): HeadlineMetrics {
   const totalMinutes = sum(
     activities.map(
@@ -388,11 +389,10 @@ export function getHeadlineMetrics(
     AUTOMATION_RECOVERY_RATE;
 
   // Observation window
-
-  const observation =
-    getObservationWindow(
-      activities
-    );
+const observation =
+  getObservationWindow(
+    observationActivities
+  );
 
   const monthlyProjectionFactor =
     observation.observedCalendarDays > 0

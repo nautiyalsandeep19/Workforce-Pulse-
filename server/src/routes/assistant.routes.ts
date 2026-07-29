@@ -23,8 +23,9 @@ import {
 } from "../services/ai.service.js";
 
 import type {
-  AssistantRequest
+  AssistantRequest ,EvidenceItem
 } from "../types/assistant.types.js";
+
 
 const router =
   Router();
@@ -98,28 +99,25 @@ router.post(
         });
 
       const evidenceMap =
-        new Map(
-          evidence.map(item => [
-            item.id,
-            item
-          ])
-        );
+  new Map<string, EvidenceItem>(
+    evidence.map(item => [
+      item.id,
+      item
+    ])
+  );
 
-      const usedEvidence =
-        result.usedEvidenceIds
-          .map(
-            id =>
-              evidenceMap.get(id)
-          )
-          .filter(
-            (
-              item
-            ): item is NonNullable<
-              typeof item
-            > =>
-              Boolean(item)
-          );
-
+const usedEvidence =
+  result.usedEvidenceIds
+    .map(
+      (id: string) =>
+        evidenceMap.get(id)
+    )
+    .filter(
+      (
+        item: EvidenceItem | undefined
+      ): item is EvidenceItem =>
+        item !== undefined
+    );
       return res.json({
         answer:
           result.answer,
